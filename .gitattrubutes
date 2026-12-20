@@ -1,0 +1,118 @@
+# ============================================================
+# .gitattributes
+# ============================================================
+
+# Normalize line endings by default
+* text=auto eol=lf
+
+# ------------------------------------------------------------
+# Source code: force LF
+# ------------------------------------------------------------
+*.c       text eol=lf
+*.h       text eol=lf
+*.cpp     text eol=lf
+*.hpp     text eol=lf
+*.cs      text eol=lf
+*.java    text eol=lf
+*.kt      text eol=lf
+*.go      text eol=lf
+*.rs      text eol=lf
+*.py      text eol=lf
+*.rb      text eol=lf
+*.php     text eol=lf
+*.js      text eol=lf
+*.jsx     text eol=lf
+*.ts      text eol=lf
+*.tsx     text eol=lf
+*.css     text eol=lf
+*.scss    text eol=lf
+*.html    text eol=lf
+*.xml     text eol=lf
+*.json    text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.toml    text eol=lf
+*.md      text eol=lf
+*.sh      text eol=lf
+*.bash    text eol=lf
+
+# ------------------------------------------------------------
+# Windows scripts: force CRLF
+# ------------------------------------------------------------
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+
+# ------------------------------------------------------------
+# Binary files
+# ------------------------------------------------------------
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.webp    binary
+*.ico     binary
+*.bmp     binary
+*.tiff    binary
+
+*.pdf     binary
+*.zip     binary
+*.tar     binary
+*.gz      binary
+*.tgz     binary
+*.bz2     binary
+*.7z      binary
+*.rar     binary
+
+*.woff    binary
+*.woff2   binary
+*.ttf     binary
+*.otf     binary
+*.eot     binary
+
+*.mp3     binary
+*.mp4     binary
+*.mov     binary
+*.avi     binary
+*.wav     binary
+*.ogg     binary
+
+*.exe     binary
+*.dll     binary
+*.so      binary
+*.dylib   binary
+
+# ------------------------------------------------------------
+# Lockfiles: generated, not useful in diffs
+# ------------------------------------------------------------
+package-lock.json linguist-generated=true -diff
+yarn.lock         linguist-generated=true -diff
+pnpm-lock.yaml    linguist-generated=true -diff
+Cargo.lock        linguist-generated=true -diff
+poetry.lock       linguist-generated=true -diff
+Gemfile.lock      linguist-generated=true -diff
+composer.lock     linguist-generated=true -diff
+
+# ------------------------------------------------------------
+# Generated / vendored directories
+# ------------------------------------------------------------
+dist/**           linguist-generated=true
+build/**          linguist-generated=true
+node_modules/**   linguist-vendored=true
+vendor/**         linguist-vendored=true
+
+# ------------------------------------------------------------
+# Documentation
+# ------------------------------------------------------------
+docs/**           linguist-documentation=true
+*.md              linguist-documentation=true
+
+# ------------------------------------------------------------
+# Files excluded from `git archive`
+# ------------------------------------------------------------
+.github/          export-ignore
+.gitignore        export-ignore
+.gitattributes    export-ignore
+.editorconfig     export-ignore
+CONTRIBUTING.md   export-ignore
+CODE_OF_CONDUCT.md export-ignore

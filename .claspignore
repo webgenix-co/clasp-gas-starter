@@ -1,0 +1,2 @@
+# dist/ holds only build output; ignore maps if sourcemaps are enabled.
+**/*.js.map

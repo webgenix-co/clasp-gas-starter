@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base target="_top" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8fafc" />
+    <link rel="icon" href="data:," />
+    <title>clasp-gas-starter</title>
+    <style>
+      body {
+        background: var(--color-background, #f8fafc);
+        color: var(--color-foreground, #020617);
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: var(--color-background, #0b1220);
+          color: var(--color-foreground, #e8eef7);
+        }
+      }
+    </style>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+      integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+      crossorigin="anonymous"
+    ></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+        --color-background: #f8fafc;
+        --color-card: #ffffff;
+        --color-foreground: #020617;
+        --color-secondary: #334155;
+        --color-muted: #e8ecf1;
+        --color-muted-foreground: #475569;
+        --color-border: #e2e8f0;
+
+        --color-primary: #0f172a;
+        --color-on-primary: #ffffff;
+        --color-accent: #0369a1;
+        --color-accent-hover: #075985;
+        --color-accent-soft: #e0f2fe;
+        --color-on-accent: #ffffff;
+        --color-ring: #0369a1;
+
+        --color-success: #047857;
+        --color-danger: #dc2626;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --color-background: #0b1220;
+          --color-card: #111a2b;
+          --color-foreground: #e8eef7;
+          --color-secondary: #cbd5e1;
+          --color-muted: #1b2740;
+          --color-muted-foreground: #a7b4c8;
+          --color-border: #26344c;
+          --color-primary: #e2e8f0;
+          --color-on-primary: #0b1220;
+          --color-accent: #38bdf8;
+          --color-accent-hover: #7dd3fc;
+          --color-accent-soft: rgba(56, 189, 248, 0.12);
+          --color-on-accent: #082f49;
+          --color-ring: #7dd3fc;
+          --color-success: #34d399;
+          --color-danger: #f87171;
+        }
+      }
+
+      @layer base {
+        body {
+          min-height: 100dvh;
+          background-color: var(--color-background);
+          color: var(--color-foreground);
+          font-family: var(--font-sans);
+          -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible {
+          outline: 2px solid var(--color-ring);
+          outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.2.0",
+          "react-dom": "https://esm.sh/react-dom@19.2.0?external=react",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.0/client?external=react",
+          "htm": "https://esm.sh/htm@3.1.1"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <noscript>
+      <p style="padding: 20px">This app needs JavaScript. Enable it and reload.</p>
+    </noscript>
+
+    <script type="module">
+      import * as React from 'react';
+      import { createRoot } from 'react-dom/client';
+      import htm from 'htm';
+
+      const { useState } = React;
+      const html = htm.bind(React.createElement);
+
+      function cx(...parts) {
+        return parts.filter(Boolean).join(' ');
+      }
+
+      const CARD =
+        'mx-auto w-full max-w-2xl rounded-2xl border border-border bg-card p-6 shadow-sm';
+      const BTN =
+        'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors';
+      const BTN_PRIMARY = cx(
+        BTN,
+        'border border-transparent bg-accent text-on-accent hover:bg-accent-hover',
+      );
+
+      function App() {
+        const [count, setCount] = useState(0);
+        return html`
+          <main className="min-h-dvh p-6">
+            <div className=${CARD}>
+              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Apps Script · React · Tailwind
+              </p>
+              <h1 className="mt-2 text-3xl font-bold">clasp-gas-starter</h1>
+              <p className="mt-2 text-secondary">
+                React renders this page from the CDN; Tailwind compiles the utilities in the
+                browser.
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <button
+                  type="button"
+                  className=${BTN_PRIMARY}
+                  onClick=${() => setCount((n) => n + 1)}
+                >
+                  Clicked ${count} times
+                </button>
+                <span className="text-muted-foreground text-sm"> state survives re-renders </span>
+              </div>
+            </div>
+          </main>
+        `;
+      }
+
+      createRoot(document.getElementById('root')).render(html`<${App} />`);
+    </script>
+  </body>
+</html>
